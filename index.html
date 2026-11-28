@@ -29,8 +29,16 @@ a{color:inherit}
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav .wrap{display:flex;gap:24px;align-items:center;height:56px;overflow-x:auto;white-space:nowrap}
 .nav b{font:800 1rem var(--head);margin-right:auto}
+.nav b.marca{display:flex;align-items:center;gap:10px}
+.icones{display:flex;gap:8px;color:var(--accent)}
+.icones svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--line);flex:none}
 .nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
 .nav a:hover{color:var(--accent)}
+.nav a{display:inline-flex;align-items:center;gap:7px}
+.nav a svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nav a.destaque{background:var(--accent);color:var(--accent-ink);padding:6px 18px;border-radius:8px}
+.nav a.destaque:hover{color:var(--accent-ink);filter:brightness(1.1)}
 
 /* apresentação */
 .hero{padding:88px 0 72px}
@@ -110,11 +118,28 @@ footer a{color:var(--accent);font-weight:500}
 
 <nav class="nav" aria-label="Seções">
   <div class="wrap">
-    <b id="nav-nome"></b>
-    <a href="#bi">Projetos de BI</a>
-    <a href="#sap">Automações SAP</a>
-    <a href="#chat-barber">CHAT-BARBER</a>
-    <a href="#contato">Contato</a>
+    <b class="marca">
+      <svg class="avatar" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="13.4" y="18" width="5.2" height="7" rx="2" fill="#a5683c"/>
+        <path d="M4.5 32c0-5.6 4.8-8.6 11.5-8.6s11.5 3 11.5 8.6z" fill="#3b6fd4"/>
+        <circle cx="9.9" cy="13.8" r="1.4" fill="#a5683c"/>
+        <circle cx="22.1" cy="13.8" r="1.4" fill="#a5683c"/>
+        <ellipse cx="16" cy="13" rx="6.2" ry="7" fill="#b9794a"/>
+        <path d="M9.9 12.2C9.3 7 12 4.4 16 4.4S22.7 7 22.1 12.2C21.6 10.4 20.6 9.2 19.4 8.7C17.7 9.6 14.3 9.6 12.6 8.7C11.4 9.2 10.4 10.4 9.9 12.2Z" fill="#2b1a12"/>
+        <circle cx="13.6" cy="13.6" r=".95" fill="#2b1a12"/>
+        <circle cx="18.4" cy="13.6" r=".95" fill="#2b1a12"/>
+        <path d="M13.8 16.7c1.4 1.2 3 1.2 4.4 0" fill="none" stroke="#2b1a12" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+      <span id="nav-nome"></span>
+      <span class="icones" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M3 21h9"/><path d="M7.5 21v-5.9"/><circle cx="7.5" cy="13.5" r="1.6"/><path d="M8.7 12.5L14.4 8.3"/><circle cx="15.6" cy="7.3" r="1.6"/><path d="M17.1 6.6l3.4-.8M17.1 8.1l3.4.9"/></svg>
+      </span>
+    </b>
+    <a href="#bi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="12" width="4" height="8" rx="1"/><rect x="10" y="5" width="4" height="15" rx="1"/><rect x="16" y="9" width="4" height="11" rx="1"/></svg>Projetos de BI</a>
+    <a href="#sap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>Automações SAP</a>
+    <a href="#chat-barber"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><path d="M8.12 8.12L12 12"/><path d="M20 4L8.12 15.88"/><circle cx="6" cy="18" r="3"/><path d="M14.8 14.8L20 20"/></svg>CHAT-BARBER</a>
+    <a href="#contato" class="destaque">Contato</a>
   </div>
 </nav>
 
@@ -181,9 +206,9 @@ const PERFIL = {
   titulo: "Dados e automação sob medida.",
   resumo: "Construo painéis de BI e automações SAP para tirar o trabalho repetitivo do caminho e deixar a informação clara. Aqui estão alguns projetos pessoais.",
   contatos: [
-    { texto: "LinkedIn", url: "https://www.linkedin.com/in/seu-perfil" },
-    { texto: "GitHub",   url: "https://github.com/seu-usuario" },
-    { texto: "E-mail: matheusmuniz2010@ive.com", url: "mailto:matheusmuniz2010@ive.com" }
+    { texto: "LinkedIn", url: "www.linkedin.com/in/matheus-muniz-da-silva-12b821283" },
+    { texto: "GitHub",   url: "https://github.com/Muniz0901" },
+    { texto: "E-mail: matheusmuniz2010@ive.com", url: "mailto:matheusmuniz2010@live.com" }
   ]
 };
 
