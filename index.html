@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Portfólio de Projetos</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230a5fd1'/%3E%3Cpath d='M5.5 23V9l4 7.5 4-7.5v14M18.5 23V9l4 7.5 4-7.5v14' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap" rel="stylesheet">
@@ -82,27 +83,41 @@ h3{font:600 1.5rem/1.2 var(--head);letter-spacing:-.015em}
 .video .txt p{color:var(--muted);margin-top:8px;font-size:1rem}
 
 /* CHAT-BARBER */
-.barber{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center}
-.telas{display:flex;gap:20px;justify-content:center}
-.celular{width:min(46%,230px);aspect-ratio:9/19;border:6px solid var(--ink);border-radius:28px;overflow:hidden;background:var(--surface);cursor:zoom-in;padding:0}
-.celular:nth-child(2){margin-top:36px}
-.celular img{width:100%;height:100%;object-fit:cover;display:block}
+.barber{display:grid;grid-template-columns:1fr;gap:40px}
+.barber>div:first-child{max-width:60ch}
+.telas{display:flex;gap:20px;align-items:center}
+.celular{flex:var(--r,1) 1 0;min-width:0;aspect-ratio:var(--r,1);border:0;border-radius:12px;overflow:hidden;background:var(--surface);cursor:zoom-in;padding:0;box-shadow:0 0 0 1px var(--line),0 8px 24px rgba(0,0,0,.18)}
+.celular:nth-child(1){--r:.828}
+.celular:nth-child(2){--r:2.192}
+.celular img{width:100%;height:100%;object-fit:contain;display:block}
 .barber p{color:var(--muted);margin-top:14px}
 
 /* faltando arquivo */
 .vazio{display:grid;place-items:center;text-align:center;width:100%;height:100%;min-height:80px;padding:12px;font-size:.85rem;color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 12px,var(--line) 12px 13px)}
 
 /* imagem ampliada */
-dialog{border:0;background:transparent;max-width:94vw;max-height:94vh;padding:0}
+dialog{border:0;background:transparent;width:100vw;height:100vh;max-width:none;max-height:none;padding:0}
+dialog[open]{display:grid;place-items:center}
 dialog::backdrop{background:rgba(0,0,0,.82)}
-dialog img{max-width:94vw;max-height:90vh;display:block;border-radius:8px}
+dialog img{max-width:92vw;max-height:84vh;display:block;border-radius:8px}
 dialog form{position:absolute;top:8px;right:8px}
 dialog form button{background:var(--surface);color:var(--ink);border:0;border-radius:99px;padding:6px 16px;cursor:pointer;font:500 .95rem var(--body)}
+.nav-zoom{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 2px 12px rgba(0,0,0,.45)}
+.nav-zoom:hover{background:var(--accent);color:var(--accent-ink)}
+.nav-zoom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nav-zoom.anterior{left:14px}
+.nav-zoom.proximo{right:14px}
+.contador{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.65);color:#fff;font:500 .9rem var(--body);padding:3px 14px;border-radius:99px}
+dialog.unico .nav-zoom,dialog.unico .contador{display:none}
+@media (max-width:760px){.nav-zoom{width:40px;height:40px}.nav-zoom.anterior{left:8px}.nav-zoom.proximo{right:8px}}
 
 footer{padding:56px 0 72px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:baseline}
 footer h2{font:800 1.6rem var(--head);margin-right:auto}
 footer a{color:var(--accent);font-weight:500}
+#contatos{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+footer a{display:inline-flex;align-items:center;gap:8px}
+footer a svg{width:20px;height:20px;flex:none;fill:currentColor}
 
 @media (max-width:760px){
   .bi,.barber{grid-template-columns:1fr;gap:24px}
@@ -110,6 +125,9 @@ footer a{color:var(--accent);font-weight:500}
   .hero{padding:56px 0 48px}
   .hero .wrap{grid-template-columns:1fr;gap:28px}
   .foto{order:-1;width:140px}
+  .telas{flex-direction:column}
+  .celular:nth-child(n){flex:none;width:100%}
+  .celular:nth-child(1){width:70%;align-self:center}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -190,6 +208,9 @@ footer a{color:var(--accent);font-weight:500}
 
 <dialog id="zoom" aria-label="Imagem ampliada">
   <img alt="">
+  <button type="button" class="nav-zoom anterior" aria-label="Imagem anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="nav-zoom proximo" aria-label="Próxima imagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <span class="contador" aria-live="polite"></span>
   <form method="dialog"><button>Fechar</button></form>
 </dialog>
 
@@ -206,28 +227,29 @@ const PERFIL = {
   titulo: "Dados e automação sob medida.",
   resumo: "Construo painéis de BI e automações SAP para tirar o trabalho repetitivo do caminho e deixar a informação clara. Aqui estão alguns projetos pessoais.",
   contatos: [
-    { texto: "LinkedIn", url: "www.linkedin.com/in/matheus-muniz-da-silva-12b821283" },
+    { texto: "LinkedIn", url: "https://www.linkedin.com/in/matheus-muniz-da-silva-12b821283" },
     { texto: "GitHub",   url: "https://github.com/Muniz0901" },
-    { texto: "E-mail: matheusmuniz2010@ive.com", url: "mailto:matheusmuniz2010@live.com" }
+    { texto: "E-mail: matheusmuniz2010@live.com", url: "mailto:matheusmuniz2010@live.com" },
+    { texto: "WhatsApp: (19) 98975-8206", url: "https://wa.me/5519989758206" }
   ]
 };
 
 const BI = [
-  { titulo: "Nome do projeto de BI 1",
-    descricao: "Em uma ou duas frases: qual problema o painel resolve e quem o usa.",
-    ferramentas: ["Power BI", "SQL", "DAX"],
-    imagens: ["images/bi1-1.png", "images/bi1-2.png", "images/bi1-3.png"],
-    link: "https://app.powerbi.com/groups/me/reports/18fcd349-876a-47b2-9895-dba9f328c98f/ReportSection?experience=power-bi" },
-  { titulo: "Nome do projeto de BI 2",
-    descricao: "Em uma ou duas frases: qual problema o painel resolve e quem o usa.",
-    ferramentas: ["Power BI", "Excel"],
-    imagens: ["images/bi2-1.png", "images/bi2-2.png"],
-    link: "https://app.powerbi.com/groups/me/reports/63162f3b-b0b6-4443-8a04-f3910fef2964/ReportSection?experience=power-bi" },
-  { titulo: "Nome do projeto de BI 3",
+  { titulo: "Dashboard Fornecedores",
+    descricao: "O projeto traz informações importantes sobre matéria prima adquiridas, fornecedores e monitoramento dos compradores. Dados fictícios",
+    ferramentas: ["Power BI", "Excel", "DAX"],
+    imagens: ["images/bi1-1.png", "images/bi1-2.png", "images/bi1-3.png", "images/bi1-4.png"],
+    link: "https://app.powerbi.com/view?r=eyJrIjoiNTdjZTIzNjMtOWNkNS00YTBkLWE3NzgtMmM2NTIxZGFmMzdlIiwidCI6ImIxMDUxYzRiLTNiOTQtNDFhYi05NDQxLWU3M2E3MjM0MmZkZCJ9&pageName=dbf343d15a3dd8d4300b" },
+  { titulo: "Dashboard Vendas",
+    descricao: "Esse projeto leva dados e informações relevantes sobre a receita obtida, o desempenho de cada unidade e insights sobre as devoluções. Dados fictícios.",
+    ferramentas: ["Power BI", "Excel", "DAX"],
+    imagens: ["images/bi2-0.png", "images/bi2-1.png", "images/bi2-2.png"],
+    link: "https://app.powerbi.com/view?r=eyJrIjoiMWU1OWVkMjktZGJjMS00NzUzLThiNjktN2I1MTc5YWYyOWNmIiwidCI6ImIxMDUxYzRiLTNiOTQtNDFhYi05NDQxLWU3M2E3MjM0MmZkZCJ9&pageName=41860d2f241c8022ec80" },
+  /*{ titulo: "Nome do projeto de BI 3",
     descricao: "Em uma ou duas frases: qual problema o painel resolve e quem o usa.",
     ferramentas: ["Power BI", "Python"],
     imagens: ["images/bi3-1.png", "images/bi3-2.png"],
-    link: "https://app.powerbi.com/..." }
+    link: "https://app.powerbi.com/..." }*/
 ];
 
 const SAP = [
@@ -239,7 +261,7 @@ const SAP = [
 const BARBER = {
   titulo: "CHAT-BARBER",
   status: "Em andamento",
-  descricao: "Automação que permite ao cliente agendar o corte de cabelo direto pelo WhatsApp, sem ligação e sem troca de mensagens com a barbearia. Esta é uma prévia do que já está funcionando.",
+  descricao: "Automação que permite ao cliente agendar o corte de cabelo direto pelo WhatsApp, sem ligação e sem troca de mensagens com a barbearia. Onde o proprietário da barbearia irá acompanhar o calendário dos agendamentos, quantidade de clientes no mês, valores obtidos entre outros insights que serão incorporados. Esta é uma prévia do que já está funcionando.",
   ferramentas: ["WhatsApp", "Automação de agendamento"],
   imagens: ["images/chat-barber-1.png", "images/chat-barber-2.png"]
 };
@@ -269,7 +291,15 @@ $("#nav-nome").textContent = PERFIL.nome;
 $("#hero-foto").innerHTML = imagem(PERFIL.foto, "Foto de " + PERFIL.nome);
 $("#hero-titulo").textContent = PERFIL.titulo;
 $("#hero-resumo").textContent = PERFIL.resumo;
-$("#contatos").innerHTML = PERFIL.contatos.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.texto)}</a>`).join(" &nbsp; ");
+/* ícones do rodapé: o site escolhe sozinho pelo endereço do link */
+const ICONES = {
+  linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM7.2 6.1a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6zM5.9 10h2.6v8H5.9zM10 10h2.5v1.1c.5-.8 1.5-1.3 2.7-1.3 2.2 0 3.3 1.4 3.3 3.7V18h-2.6v-4.2c0-1.1-.5-1.7-1.4-1.7-1 0-1.6.7-1.6 1.8V18H10z"/></svg>',
+  github: '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>',
+  whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><mask id="mwa"><rect width="24" height="24" fill="#fff"/><path transform="translate(6.2 6.2) scale(.52)" fill="#000" d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></mask><path mask="url(#mwa)" d="M12 2a10 10 0 1 1-5 18.66L2 22l1.4-4.8A10 10 0 0 1 12 2z"/></svg>',
+  email: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.3L2 6.4V6a1 1 0 0 1 1-1z"/><path d="M2 8.7l10 6.3 10-6.3V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>'
+};
+const iconeDe = (url) => /linkedin\./i.test(url) ? ICONES.linkedin : /github\./i.test(url) ? ICONES.github : /wa\.me|whatsapp\./i.test(url) ? ICONES.whatsapp : /^mailto:/i.test(url) ? ICONES.email : "";
+$("#contatos").innerHTML = PERFIL.contatos.map(c => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${iconeDe(c.url)}<span>${esc(c.texto)}</span></a>`).join("");
 
 const tags = (lista, extra = "") => `<div class="tags">${extra}${lista.map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>`;
 
@@ -300,7 +330,7 @@ $("#lista-bi").addEventListener("click", (e) => {
     card.querySelector(".principal").dataset.j = j;
     return;
   }
-  if (e.target.closest(".principal")) abrirZoom(p.imagens[+(card.querySelector(".principal").dataset.j || 0)]);
+  if (e.target.closest(".principal")) abrirZoom(p.imagens, +(card.querySelector(".principal").dataset.j || 0));
 });
 
 /* SAP */
@@ -327,14 +357,48 @@ $("#barber").innerHTML = `
   <div class="telas">${BARBER.imagens.map((src, i) =>
     `<button class="celular" aria-label="Ampliar prévia ${i + 1}" data-src="${esc(src)}">${imagem(src, "Prévia " + (i + 1) + " do CHAT-BARBER")}</button>`).join("")}</div>`;
 $("#barber").addEventListener("click", (e) => {
-  const b = e.target.closest(".celular"); if (b) abrirZoom(b.dataset.src);
+  const b = e.target.closest(".celular"); if (b) abrirZoom(BARBER.imagens, Math.max(0, BARBER.imagens.indexOf(b.dataset.src)));
+});
+/* ajusta a moldura à proporção real de cada imagem (evita cortes) */
+document.querySelectorAll("#barber .celular").forEach(b => {
+  const img = b.querySelector("img"); if (!img) return;
+  const ajusta = () => { if (img.naturalWidth) b.style.setProperty("--r", img.naturalWidth / img.naturalHeight); };
+  img.complete ? ajusta() : img.addEventListener("load", ajusta);
 });
 
 /* ampliar imagem */
-function abrirZoom(src) {
-  const d = $("#zoom"); d.querySelector("img").src = src; d.showModal();
+const zoom = $("#zoom");
+let fotos = [], atual = 0;
+function mostrar() {
+  zoom.querySelector("img").src = fotos[atual];
+  zoom.querySelector(".contador").textContent = (atual + 1) + " de " + fotos.length;
+  zoom.classList.toggle("unico", fotos.length < 2);
 }
-$("#zoom").addEventListener("click", (e) => { if (e.target.tagName === "DIALOG") e.target.close(); });
+function abrirZoom(lista, i = 0) {
+  fotos = lista; atual = i; mostrar(); zoom.showModal();
+}
+function mover(passo) {
+  if (fotos.length < 2) return;
+  atual = (atual + passo + fotos.length) % fotos.length;
+  mostrar();
+}
+zoom.querySelector(".anterior").addEventListener("click", () => mover(-1));
+zoom.querySelector(".proximo").addEventListener("click", () => mover(1));
+/* setas do teclado */
+zoom.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight") mover(1);
+  if (e.key === "ArrowLeft") mover(-1);
+});
+/* deslizar o dedo no celular */
+let x0 = null;
+zoom.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+zoom.addEventListener("touchend", (e) => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0; x0 = null;
+  if (Math.abs(dx) > 50) mover(dx < 0 ? 1 : -1);
+}, { passive: true });
+/* clicar fora da imagem fecha */
+zoom.addEventListener("click", (e) => { if (e.target.tagName === "DIALOG") e.target.close(); });
 </script>
 </body>
 </html>
